@@ -100,12 +100,13 @@ I build features with agent pipelines I made in Claude Code and use them on real
     </td>
     <td width="50%" valign="top">
       <sub><code>06</code></sub> <b>AI and retrieval</b><br>
-      <sub>Answers grounded in real documents, agents kept in bounds.</sub><br><br>
+      <sub>Retrieval that is measured, not guessed.</sub><br><br>
         <img src="https://img.shields.io/badge/RAG-0B6670?style=flat-square" alt="RAG">
         <img src="https://img.shields.io/badge/LLM_APIs-0B6670?style=flat-square" alt="LLM APIs">
         <img src="https://img.shields.io/badge/Embeddings-0B6670?style=flat-square" alt="Embeddings">
-        <img src="https://img.shields.io/badge/Vector_search-0B6670?style=flat-square" alt="Vector search">
-        <img src="https://img.shields.io/badge/LangGraph-0B6670?style=flat-square" alt="LangGraph">
+        <img src="https://img.shields.io/badge/BM25_%2B_vector-0B6670?style=flat-square" alt="BM25 + vector">
+        <img src="https://img.shields.io/badge/Reranking-0B6670?style=flat-square" alt="Reranking">
+        <img src="https://img.shields.io/badge/RAGAS-0B6670?style=flat-square" alt="RAGAS">
         <img src="https://img.shields.io/badge/Tool_calling-0B6670?style=flat-square" alt="Tool calling">
         <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude Code">
         <img src="https://img.shields.io/badge/Subagents-0B6670?style=flat-square" alt="Subagents">
@@ -125,7 +126,7 @@ I build features with agent pipelines I made in Claude Code and use them on real
 | **02 · B2B platform**<br><sub>Districts sign in with what they already use, and see only what they should.</sub> | Feature lead for the US K-12 expansion: Okta SAML 2.0 and Clever SSO where the roster decides school and role, roster sync, a region-scoped admin panel and teacher insights.<br><sub>[Okta SSO design doc](https://koushik-deb.vercel.app/case-studies/identity/okta-sso-rostering) · [Clever and roster sync](https://koushik-deb.vercel.app/case-studies/identity/clever-sso-roster-sync)</sub> | **Seamless sign-in:** students and teachers keep the Okta or Clever login their district already uses |
 | **03 · Data at scale**<br><sub>Checks and rewards for 70M customers, as each transaction happens.</sub> | Namescreen: bigram matching with Dice scoring over an in-memory Lucene index, with lists hot-swapped by a blue-green engine. Also part of the team behind a Kafka Streams campaign engine that pays each reward once.<br><sub>[Namescreen design doc](https://koushik-deb.vercel.app/case-studies/search/namescreen-engine) · [Real-time campaigns](https://koushik-deb.vercel.app/case-studies/data/campaign-management-realtime)</sub> | **~100×** faster screening<br>**70M+** customers |
 | **04 · Real-time systems**<br><sub>Video calls stay smooth as more people join.</sub> | Video calling with chat on the Janus WebRTC SFU: dominant-speaker detection, selective-subscription pagination, and authenticated joins before any stream flows. | Bandwidth that does not grow with the size of the call |
-| **05 · Applied AI**<br><sub>Answers from the business's own documents, with the sources cited.</sub> | Agent Engine *(co-built, in progress)*: multi-tenant support agents grounded in each business's documents, calling its own API inside hard limits, on a website widget, Slack and Discord.<br><sub>[Agent Engine design doc](https://koushik-deb.vercel.app/case-studies/ai/agent-engine)</sub> | **3 channels** on one request path<br>API calls capped at **1 write** per answer |
+| **05 · Applied AI**<br><sub>Answers from the business's own documents, checked before they go out.</sub> | Agent Engine *(co-built, in progress)*: multi-tenant support agents with hybrid BM25 + vector retrieval, reranking, per-tenant tool calling and grounding checks.<br><sub>[Agent Engine design doc](https://koushik-deb.vercel.app/case-studies/ai/agent-engine)</sub> | Retrieval measured with **RAGAS** |
 
 ## Experience
 
