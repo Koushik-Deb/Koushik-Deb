@@ -24,8 +24,11 @@ query($u: String!) {
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 THEMES = {
-    "dark": dict(bg="#0D1417", border="#22313A", text="#E6EDF3", muted="#8B949E", track="#1B272C", accent="#5CC4CB"),
-    "light": dict(bg="#FFFFFF", border="#D0D7DE", text="#1F2328", muted="#59636E", track="#EEF1F3", accent="#0B6670"),
+    # Same palette and frame as the README's card and workflow (design A2).
+    "dark": dict(bg0="#10202A", bg1="#070E12", frame="#2B5960", bar="#5CC4CB", text="#E6EDF3",
+                 muted="#8FA3AA", track="#173036", accent="#5CC4CB"),
+    "light": dict(bg0="#F3F9FA", bg1="#E1EDEF", frame="#8FBCC2", bar="#0B6670", text="#13232A",
+                  muted="#4C5F66", track="#D3E4E7", accent="#0B6670"),
 }
 
 
@@ -82,7 +85,11 @@ def render(username, solved, contest, c):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
 <title id="t">LeetCode {username}: {summary}. {solved["Easy"]:,} easy, {solved["Medium"]:,} medium, {solved["Hard"]:,} hard.</title>
 <style>@media (prefers-reduced-motion: reduce) {{ animate {{ display: none; }} }}</style>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1.5"/>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["bg0"]}"/><stop offset="1" stop-color="{c["bg1"]}"/></linearGradient></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="url(#bg)" stroke="{c["frame"]}" stroke-width="1.5"/>
+<path d="M40 1.6 H300" stroke="{c["bar"]}" stroke-width="3" stroke-linecap="round"/>
+<path d="M{W - 300} {H - 1.6} H{W - 40}" stroke="{c["bar"]}" stroke-width="3" stroke-linecap="round"/>
+<circle cx="{W - 40}" cy="{H - 1.6}" r="3.5" fill="{c["bar"]}"/>
 <text x="36" y="44" font-family="{MONO}" font-size="12" letter-spacing="2.4" fill="{c["accent"]}">PROBLEM SOLVING · LEETCODE</text>
 <text x="{W - 36}" y="44" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{c["muted"]}">@{username}</text>
 {cells}
